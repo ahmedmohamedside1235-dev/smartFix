@@ -78,7 +78,7 @@ window.getPaginationData = function (pageNumber, typeData, element, status = nul
         },
 
         error: (error) => {
-            console.log(error);
+            showMessage('error', "Error fetching data. Please try again.");
         },
 
         complete: () => {
@@ -432,7 +432,6 @@ function checkUpdateImage(admin) {
 
 function showErrorInputs(formName, errors) {
     for (let errorKey in errors) {
-        console.log(errors[errorKey][0], errors[errorKey]);
         $(`#${formName} p.${errorKey}Error`).removeClass('d-none').text(errors[errorKey][0]);
         $(`#${formName} input[name="${errorKey}"] , #${formName} select[name="${errorKey}"]`).addClass('invalid');
     }
@@ -516,7 +515,6 @@ formEditPassword.addEventListener('submit', function (e) {
         },
 
         error: (response) => {
-            console.log(response);
             $(this).removeClass('loading');
             showErrorInputs('FormEditPassword', response.responseJSON.errors)
         },
@@ -937,6 +935,7 @@ function toggleBanUser(typeUser, userId) {
 
     showMessage('success', "please wait don't close the page until the process is completed");
     $(`table tbody[data-type=${typeUser}s] tr[data-id=${userId}]`).addClass('hide')
+    $(`.offcanvas.show button`).addClass('hide')
 
     $.ajax({
         url: '/admin/toggleBanUser',
@@ -945,7 +944,6 @@ function toggleBanUser(typeUser, userId) {
         success: (response) => {
             let data = response.user,
                 objUser = dataModel[typeUser].find((item) => item.id == userId);
-            console.log(response);
 
             $(`table tbody[data-type=${typeUser}s] tr[data-id=${userId}] span[data-status]`)
                 .removeClass('refused finished')
@@ -954,12 +952,14 @@ function toggleBanUser(typeUser, userId) {
 
             offcanvasModel(true);
             showMessage('success', response.message);
+            $(`.offcanvas.show button`).removeClass('hide')
             $(`table tbody[data-type=${typeUser}s] tr[data-id=${userId}]`).removeClass('hide')
             objUser.is_banned = data.is_banned;
         },
 
         error: (response) => {
             showMessage('error', response.responseJSON.message);
+            $(`.offcanvas.show button`).addClass('hide')
             $(`table tbody[data-type=${typeUser}s] tr[data-id=${userId}]`).removeClass('hide')
         },
     });
@@ -1005,6 +1005,7 @@ function approvedFixer(typeUser, fixerId) {
     }
 
     showMessage('success', "please wait don't close the page until the process is completed");
+    $(`.offcanvas.show button`).addClass('hide')
     $(`table tbody[data-type=${typeUser}s] tr[data-id=${fixerId}]`).addClass('hide')
 
     $.ajax({
@@ -1014,7 +1015,6 @@ function approvedFixer(typeUser, fixerId) {
         success: (response) => {
             let data = response.fixer,
                 objUser = dataModel[typeUser].find((item) => item.id == fixerId);
-            console.log(response);
 
             $(`table tbody[data-type=${typeUser}s] tr[data-id=${fixerId}] span[data-status-approve]`)
                 .removeClass('priced finished')
@@ -1023,13 +1023,14 @@ function approvedFixer(typeUser, fixerId) {
 
             offcanvasModel(true);
             showMessage('success', response.message);
-
+            $(`.offcanvas.show button`).removeClass('hide')
             $(`table tbody[data-type=${typeUser}s] tr[data-id=${fixerId}]`).removeClass('hide')
             objUser.approved = data.approved;
         },
 
         error: (response) => {
             showMessage('error', response.responseJSON.message);
+            $(`.offcanvas.show button`).removeClass('hide')
             $(`table tbody[data-type=${typeUser}s] tr[data-id=${fixerId}]`).removeClass('hide')
         },
     });
