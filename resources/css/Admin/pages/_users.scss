@@ -1,0 +1,273 @@
+@use './../../shared/mixins' as *;
+
+.container {
+    .page-head {
+        .info {
+            h2 {
+                font-weight: 700;
+
+                @include responsive(350) {
+                    font-size: 18px;
+                }
+
+                @include responsive(450) {
+                    font-size: 25px;
+                }
+
+                @include responsive(1050) {
+                    font-size: 30px;
+                }
+            }
+
+            p {
+                @include responsive(350) {
+                    font-size: 12px;
+                    width: 200px;
+                }
+
+                @include responsive(450) {
+                    font-size: 14px;
+                    width: 280px;
+                }
+
+                @include responsive(1050) {
+                    font-size: 16px;
+                    width: initial;
+                }
+            }
+        }
+
+        a.btn {
+            background-color: var(--primary);
+            color: var(--on-primary);
+            border: 0;
+            font-weight: 800;
+            font-size: 14px;
+            height: fit-content;
+            margin-block: auto;
+            padding: 8px 12px;
+
+            @include responsive(350) {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+        }
+    }
+
+    .content {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        box-shadow: var(--shadow);
+        position: relative;
+
+        .row {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+
+            select,
+            input {
+                background-color: var(--surface);
+                border: 1px solid var(--border);
+                color: var(--text);
+                border-radius: 6px;
+
+                &::placeholder {
+                    color: var(--text);
+                    opacity: .5;
+                }
+
+                &:focus {
+                    border-color: var(--accent);
+                    outline: 0;
+                    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+                }
+            }
+        }
+
+        table {
+            width: 100%;
+
+            thead {
+                th {
+                    font-size: 16px;
+                    color: var(--text-2);
+                    border-bottom: 1px solid var(--border);
+                    padding: 10px 16px;
+                }
+            }
+
+            tbody {
+
+                tr {
+                    cursor: pointer;
+
+                    &:hover {
+                        background-color: var(--surface-2);
+                    }
+
+                    .avatar {
+                        width: 32px;
+                        height: 32px;
+                        display: inline-block;
+                        background-color: var(--surface-2);
+                        border: 1px solid var(--border);
+                        border-radius: 100%;
+                    }
+
+                    td {
+                        padding: 12px 16px;
+                        border-bottom: 1px dashed var(--border);
+                        vertical-align: middle;
+                        white-space: nowrap;
+                        font-weight: 700;
+                        font-size: 13px;
+
+                        .stamp {
+                            --color: var(--accent);
+                            color:
+                                color-mix(in srgb, var(--color) 72%, var(--text));
+                            background-color:
+                                color-mix(in srgb, var(--color) 8%, transparent);
+                            font-size: 14px;
+                            font-weight: 700;
+                            border: 1.5px solid var(--color);
+                            border-radius: 4px;
+                            padding: 3px 8px;
+                            margin-block: auto;
+
+                            &.finished {
+                                --color: var(--success);
+                                background-color:
+                                    color-mix(in srgb, var(--color) 18%, transparent);
+                            }
+
+                            &.accepted {
+                                --color: var(--accent);
+                                background-color:
+                                    color-mix(in srgb, var(--color) 12%, transparent);
+                            }
+
+                            &.refused {
+                                --color: var(--danger);
+                            }
+
+                            &.priced {
+                                --color: var(--warning);
+                            }
+
+                            &.pending {
+                                --color: var(--text-2);
+                                border-style: dashed;
+                            }
+
+                            &.reviewing {
+                                --color: var(--info);
+                                border-style: double;
+                                border-width: 3px;
+
+                            }
+                        }
+
+
+                        .status {
+                            width: 10px;
+                            height: 10px;
+                            border-radius: 100%;
+                            display: inline-block;
+                            background-color: var(--border);
+
+                            &.on {
+                                background-color: var(--success);
+                                box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 25%, transparent);
+                            }
+                        }
+
+                        i {
+                            &.pos {
+                                color: var(--success);
+                            }
+
+                            &.neg {
+                                color: var(--danger);
+                            }
+
+                            &.icon {
+                                font-size: 11px;
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+
+        .paginate {
+            nav {
+                ul.pagination {
+
+                    &.loading {
+                        pointer-events: none;
+                        opacity: .3;
+                    }
+
+                    .page-item {
+                        .page-link {
+                            min-width: 34px;
+                            height: 34px;
+                            border: 1px solid var(--border);
+                            background-color: var(--surface);
+                            color: var(--text);
+                            border-radius: 4px;
+                            font-weight: 600;
+                            font-size: 16px;
+                            cursor: pointer;
+
+                            &.hide {
+                                opacity: .3;
+                                cursor: none;
+                            }
+
+                            &.active,
+                            &:hover {
+                                background: var(--primary);
+                                color: var(--on-primary);
+                                border-color: var(--primary);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .status {
+            .nav-pills {
+                padding: 14px 16px;
+                border-bottom: 1px solid var(--border);
+
+                .nav-item {
+                    .nav-link {
+                        background-color: transparent;
+                        border: 1px solid var(--border);
+                        color: var(--text-2);
+                        border-radius: 5px;
+                        font-size: 16px;
+                        font-weight: 700;
+                        padding: 5px 8px;
+
+                        &.active {
+                            background-color: var(--primary);
+                            border-color: var(--primary);
+                            color: var(--on-primary);
+                        }
+
+                        &:hover {
+                            border-color: var(--accent);
+                            color: var(--accent);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

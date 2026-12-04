@@ -1,0 +1,43 @@
+@use './pages/profile';
+@use './pages/sidebar';
+@use './pages/users';
+@use './pages/offcanvas';
+
+
+.stamp {
+    --color: var(--success);
+    color:
+        color-mix(in srgb, var(--color) 72%, var(--text));
+    background-color:
+        color-mix(in srgb, var(--color) 8%, transparent);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--color);
+
+    &.finished {
+        --color: var(--success);
+        background-color:
+            color-mix(in srgb, var(--color) 18%, transparent);
+    }
+
+    &.accepted {
+        --color: var(--accent);
+        background-color:
+            color-mix(in srgb, var(--color) 12%, transparent);
+    }
+
+    &.refused {
+        --color: var(--danger);
+    }
+
+    &.priced {
+        --color: var(--warning);
+    }
+}
+
+.hide {
+    opacity: 0.5;
+    pointer-events: none;
+}

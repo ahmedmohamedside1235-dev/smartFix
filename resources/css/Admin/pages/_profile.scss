@@ -1,0 +1,152 @@
+@use './../../shared/mixins' as *;
+
+.row {
+    .item {
+        box-shadow: var(--shadow);
+        position: relative;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+
+        @include responsive(350) {
+            width: 320px;
+            margin: auto;
+        }
+
+        @include responsive(650) {
+            width: 450px;
+            margin: auto;
+        }
+
+        @include responsive(1050) {
+            width: initial;
+            margin: initial;
+        }
+    }
+
+    .part1 {
+        .item {
+            .panel-image {
+                .avatar {
+                    width: 80px;
+                    height: 80px;
+                    margin: auto;
+                    border-radius: 100%;
+                    background: var(--surface-2);
+                    border: 1px solid var(--border);
+                    font-size: 25px;
+                    font-weight: 700;
+                }
+
+                h2 {
+                    font-size: 20px;
+                }
+
+                .email {
+                    color: var(--text-2);
+                }
+
+            }
+
+            .panel-data {
+                .data {
+                    border-bottom: 1px solid var(--border);
+
+                    .head-info {
+                        color: var(--text-2);
+                    }
+
+                    .date,
+                    .gender,
+                    .status {
+                        font-weight: 700;
+                        font-size: 18px;
+                        position: relative;
+                    }
+
+                    .status::before {
+                        @include createEle(10px, 10px);
+                        @include position($t: 50%, $l: -18px);
+                        transform: translateY(-50%);
+                        border-radius: 100%;
+                    }
+
+                    .status::before {
+                        background-color: var(--border);
+                    }
+
+                    .status.on::before {
+                        background-color: var(--success);
+                        box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 25%, transparent);
+                    }
+                }
+            }
+
+        }
+    }
+
+    .part2 {
+        .item {
+            .panel-head {
+                border-bottom: 2px dashed var(--border);
+
+                h2 {
+                    font-size: 20px;
+                    font-weight: 700;
+                }
+            }
+
+            .panel-body {
+                label {
+                    font-weight: 700;
+                    color: var(--text-2);
+                }
+
+                input,
+                select {
+                    background-color: var(--surface);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    border-radius: 6px;
+
+                    &:focus {
+                        border-color: var(--accent);
+                        outline: 0;
+                        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+                    }
+
+                    &.invalid {
+                        border-color: var(--danger);
+                        box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent);
+                    }
+                }
+
+                button.btn {
+                    background-color: var(--primary);
+                    color: var(--on-primary);
+                    border: 0;
+                    font-weight: 600;
+                    font-size: 14px;
+                }
+
+                .password-input {
+                    position: relative;
+
+                    button {
+                        @include position($t: 50%, $r: 10px, $z: 1);
+                        transform: translateY(-50%);
+                        background: none;
+                        border: none;
+                        color: var(--text-2);
+                        cursor: pointer;
+
+                        &:hover {
+                            color: var(--accent);
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}

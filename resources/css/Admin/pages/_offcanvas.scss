@@ -1,0 +1,91 @@
+.modal-content,
+.offcanvas {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    border-radius: var(--radius);
+
+    .spinner-grow {
+        opacity: 1;
+        color: var(--accent);
+        animation-duration: 1s;
+        animation-direction: alternate;
+
+        &:nth-of-type(2) {
+            animation-delay: .1s;
+        }
+
+        &:nth-of-type(3) {
+            animation-delay: .2s;
+        }
+
+        &:nth-of-type(4) {
+            animation-delay: .3s;
+        }
+
+        &:nth-of-type(5) {
+            animation-delay: .4s;
+        }
+    }
+
+    .btn-close {
+        background-color: var(--accent);
+        box-shadow: none;
+    }
+
+    .detail-heading {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 25px;
+    }
+
+    .bodyInfo {
+        border-bottom: 1px dotted var(--border);
+        padding: 10px 0;
+
+        span.head {
+            font-size: 16px;
+            font-weight: 500;
+        }
+    }
+
+    .offcanvas-body {
+        &::-webkit-scrollbar {
+            width: 2px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: transparent;
+        }
+    }
+
+    .offcanvas-footer {
+        button {
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: none;
+            transition: all .3s;
+
+            &.danger {
+                color: var(--danger);
+                border: 2px solid red;
+
+                &:hover {
+                    background-color: red;
+                    color: #fff;
+                }
+            }
+
+            &.btn-approve {
+                background-color: var(--primary);
+                color: var(--on-primary);
+            }
+        }
+
+        p.canBan {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 14px;
+        }
+    }
+}

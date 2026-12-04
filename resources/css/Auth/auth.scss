@@ -1,0 +1,227 @@
+@use '../shared/mixins' as *;
+
+.auth {
+    min-height: 100vh;
+
+    span {
+        display: block;
+    }
+
+    .auth-art {
+
+        [data-theme=dark] & {
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        position: relative;
+        border-right: 1px solid var(--border);
+        background: var(--primary);
+        color: var(--on-primary);
+
+        &::before {
+            @include position($t: 0, $l: 0, $z: 1);
+            @include createEle(100%, 100%);
+            background: linear-gradient(var(--tick) 1px, transparent 1px), linear-gradient(90deg, var(--tick) 1px, transparent 1px);
+            background-size: 36px 36px;
+            opacity: .25;
+        }
+
+        .brand-mark {
+            width: 45px;
+            height: 45px;
+            background-color: var(--accent);
+            color: var(--bg);
+            border-radius: 8px;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .brand {
+            p {
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--text-2);
+            }
+
+            .head {
+                font-size: 20px;
+                font-weight: 800;
+                color: #fff;
+            }
+        }
+
+        .auth-copy {
+
+            h1.head {
+                font-size: 40px;
+                font-weight: 700;
+                color: #fff;
+
+                @include responsive(350) {
+                    font-size: 20px;
+                }
+
+                @include responsive(850) {
+                    font-size: 25px;
+                }
+
+                span {
+                    display: inline;
+                    color: var(--accent);
+                }
+            }
+
+            p.order {
+                font-size: 18px;
+                opacity: .9;
+                font-weight: 600;
+                color: var(--text-2);
+
+                @include responsive(350) {
+                    font-size: 12px;
+                }
+
+                @include responsive(850) {
+                    font-size: 14px;
+                }
+            }
+
+            .auth-stamps {
+                --c: var(--success);
+
+                .stamp {
+                    padding: 5px 10px;
+                    border-radius: 4px;
+                    color: color-mix(in srgb, var(--c) 72%, var(--text));
+                    background-color: color-mix(in srgb, var(--c) 8%, transparent);
+                    border: 1px solid var(--c);
+
+                    @include responsive(350) {
+                        font-size: 12px;
+                        padding: 3px 8px;
+                    }
+
+                    @include responsive(850) {
+                        font-size: initial;
+                        padding: 5px 10px;
+                    }
+
+
+                    &.finished {
+                        --c: var(--success);
+
+                    }
+
+                    &.priced {
+                        --c: var(--accent);
+                    }
+
+                    &.reviewing {
+                        --c: var(--info);
+                        border-style: double;
+                        border-width: 3px;
+                    }
+                }
+            }
+        }
+
+        p.date {
+            opacity: .7;
+        }
+    }
+
+    .part2 {
+        .item {
+            .auth-form {
+                button.icon-btn {
+                    @include position($t: 20px, $r: 20px, $z: 2);
+                    @include area(40px, 40px);
+                    border-radius: 5px;
+                    border: 1px solid var(--border);
+                    color: var(--text-2);
+                    background-color: var(--surface);
+
+                    &:hover {
+                        border-color: var(--accent);
+                        color: var(--accent);
+                    }
+                }
+
+                .auth-data {
+                    width: 400px;
+                    max-width: 410px;
+
+                    @include responsive(350) {
+                        width: 320px;
+                        margin: auto;
+                    }
+
+                    h2 {
+                        font-size: 30px;
+                        font-weight: 700;
+                    }
+
+                    p.text-2 {
+                        font-size: 16px;
+                        font-weight: 600;
+                        color: var(--text-2);
+                    }
+
+                    input.input,
+                    select {
+                        background-color: var(--surface);
+                        border: 1px solid var(--border);
+                        border-radius: 5px;
+                        color: var(--text);
+
+                        &:focus {
+                            border-color: var(--accent);
+                            box-shadow: none;
+                        }
+
+                        &.is-invalid {
+                            border-color: var(--danger);
+                        }
+
+                        &.form-check-input:checked {
+                            background-color: var(--accent);
+                        }
+                    }
+
+                    label {
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: var(--text-2);
+                    }
+
+                    .password-input {
+                        position: relative;
+
+                        button {
+                            @include position($t: 50%, $r: 10px, $z: 1);
+                            transform: translateY(-50%);
+                            background: none;
+                            border: none;
+                            color: var(--text-2);
+                            cursor: pointer;
+
+                            &:hover {
+                                color: var(--accent);
+                            }
+                        }
+                    }
+
+                    button.btn-submit {
+                        background-color: var(--primary);
+                        color: var(--on-primary);
+                        border: 0;
+                        border-radius: 8px;
+                        font-weight: 800;
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+    }
+}

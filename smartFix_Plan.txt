@@ -1,0 +1,196 @@
+    ======================================= Users =======================================
+    Users :
+        - Admins => Web (Laravel + Blade)
+        - Fixers => API (Postman)
+        - Clients => API (Postman)
+
+    ======================================= Pages =======================================
+    Targets :
+        # Front-End :
+            => Home Page                                    
+            => Login Page                                   
+
+            ### Admin ###
+            => Admin Dashboard Page                         
+                => His Info Screen                          
+                => Admins Screen                            
+                => Fixers Screen                            
+                => Clients Screen                           
+                => Orders Screen                            
+                => System Money Transactions Screen         
+            => Register Page                                
+
+        ### Main System Features
+            - Create Database & Migrations                                              Done
+            - Models & Eloquent Relationships                                           Done
+            - Multi Authentication                                                      Done
+            - Email Verification Using Signed URLs                                      
+            - Middleware, Policies & Gates                                              
+            - File Storage `php artisan storage:link`                                   Done
+            - Real-time Chat Using Pusher                                               Done
+            - Seeders / Factories                                                       Done
+            - Timezone: `Africa/Cairo`                                                  Done
+
+    ======================================= Tables =======================================
+
+    @ Admins
+        => id [PK]
+        => name (string)
+        => email (unique, lowercase, trim)
+        => password (string : min(8) )
+        => gender enum['Male', 'Female']
+        => photo (string : nullable)
+        => email_verified_at (timestamp : nullable)
+        => remember_token (timestamp : nullable)
+        => online (Boolean : false)
+        => is_banned (Boolean : false)
+        => timestamps
+
+    @ Fixers
+        => id [PK]
+        => name (string)
+        => email (unique, lowercase, trim)
+        => password (string : min(8) )
+        => gender enum['Male', 'Female']
+        => birth_date (date)
+        => specialty enum['Carpenter', 'Plumber', 'Electrician', 'House Cleaner']
+        => bio (text)
+        => phone  example : "01(0|1|2|5)12345678"
+        => photo (string : nullable)
+        => approved (Boolean : false)
+        => reviewing_cost (int)
+        => city (string)
+        => wallet (decimal(10,2) : 0.0)
+        => (rate enum[1, 2, 3, 4, 5] : nullable)
+        => online (Boolean : false)
+        => is_banned (Boolean : false)
+        => timestamps
+
+    @ Clients
+        => id [PK]
+        => name (string)
+        => email (unique, lowercase, trim)
+        => password (string : min(8) )
+        => gender enum['Male', 'Female']
+        => birth_date (date)
+        => address (string)
+        => phone example : "01(0|1|2|5)12345679" (unique)
+        => photo (string : nullable)
+        => wallet (decimal(10,2) : 0.0)
+        => online (Boolean : false)
+        => is_banned (Boolean : false)
+        => timestamps
+
+    @ Orders
+        => id [PK]
+        => client_id [FK]
+        => fixer_id [FK]
+        => details (text)                                           Note: Client write what is the specific need.
+        => reviewing_cost
+        => scheduled_at (datetime, set by Fixer)
+        => fixer_cost   (decimal(10,2) nullable until pricing)                    Note: Fixer set his cost that he will take it.
+        => tools_cost   (decimal(10,2) nullable until pricing)                    Note: Fixer set cost of tools that he will use it to finish order.
+        => status enum[
+            'pending',                                              Note: Default value
+            'reviewing',                                            Note: it means fixer will come to review problem and set fixer_cost and tools_cost
+            'priced',                                               Note: it means fixer set his cost and cost of tools that will use it.
+            'accepted',                                             Note: it means client accepted price of order and fixer will start working.
+            'refused',                                              Note: it means client refused price of order and order canceled and reviewing_cost will be taken from client's wallet.
+            'finished'                                              Note: it means fixer finished his work and client who set it and can set notes with it about fixer and rate
+            ]
+        => notes (text, not required)
+        => (rate enum[1, 2, 3, 4, 5] : nullable)
+        => timestamps
+
+    @ System_Money_Transactions
+        => id [PK]
+        => order_id [FK => orders.id, nullable]
+        => client_sender_id [FK => clients.id, nullable]
+        => receiver_type [nullable] // Morph  ['Client Model', 'Fixer Model']
+        => receiver_id [nullable]   // Morph
+        => type enum["charge_wallet", "fixer_earning", "platform_commission"]
+        => amount decimal(10,2), greater than 0
+        => timestamps
+
+    // ### Explain_System_Money_Transactions
+        type	                        sender_id	        receiver_id
+        charge_wallet	                  NUll	              client
+        fixer_earning	                  client	          fixer
+        platform_commission	              client	          NULL
+    // ###
+
+    @ favorite_fixers       Note: Constraints: UNIQUE(client_id, fixer_id)
+        => id [PK]
+        => client_id [FK]
+        => fixer_id [FK]
+
+    @ messages
+        => id [PK]
+        => order_id [FK => orders.id]
+        => sender_id    // Morph          ['Client Model', 'Fixer Model']
+        => sender_type  // Morph
+        => receiver_id    // Morph          ['Client Model', 'Fixer Model']
+        => receiver_type  // Morph
+        => message (text)
+        => timestamps
+
+    ======================================= Permissions =======================================
+
+    @ Client =>   Can do?
+                # Make Register and verify email                                                                                            Done
+                # Login only when not banned and email is verified.                                                                         Done
+                # Logout                                                                                                                    Done
+                # Can See Table (
+                                his info,                                                                                                   Done
+                                all approved and unbanned fixers with average rating,                                                       Done                                
+                                his favorites fixers,                                                                                       Done
+                                all his orders by its status,                                                                               Done        
+                                his System_Money_Transactions                                                                               Done        
+                                )
+                # Edit His Info                                                                                                             Done
+                # chare his wallet                                                                                                          Done
+                # Make order for specific fixer (only if wallet balance covers reviewing costs for all open Orders plus the new reviewing cost.) Done
+                # accept a price only if wallet balance covers all required Financial Responsibilities.                                     Done
+                # refuse his order after fixer set price of order and withdraw reviewing_cost                                               Done
+                # finish his order after fixer finish his work and withdraw cost of order from his wallet                                   Done
+                # After finish order, receive a 70% Fixer / 30% platform allocation of the fixer and tools payment.                         Done
+                # Rate fixer's work by set rate on his order                                                                                Done
+                # Set notes on his order if he need (not required)                                                                          Done
+                # Add/remove Fixers from favorites.                                                                                         Done
+                # Charge his wallet                                                                                                         Done
+                # Can filtration on fixers by his name or his specialty or his city                                                         Done
+                # Chat communication with fixer (text or file Message) Note: can only chat in this case: if client make order and fixer is coming to reviewing  Done
+
+    @ Fixer =>    Can do ?
+                # Register and verify email.                                                                                                Done
+                # Login only when email is verified, account is approved, and account is not banned.                                        Done
+                # Logout.                                                                                                                   Done
+                # Can See Table (
+                                his info,                                                                                                   Done
+                                his orders,                                                                                                 Done
+                                see info of client that made an order from him,                                                             Done                                    
+                                his System_Money_Transactions                                                                               Done                    
+                            )
+                # Edit His Info                                                                                                             Done
+                # update own reviewing_cost.                                                                                                Done
+                # accept orders of clients that belongs to him by set it "reviewing"                                                        Done
+                # prices orders of clients that belongs to him by set it "priced"                                                           Done
+                # Chat communication with clients (text or file Message) Note: can only chat in this case: if client make order and he is coming to reviewing    Done
+
+    @ Admin =>      Can do ?
+                # Make Login Note: "Can not login if was banned"                    Done
+                # Can See Table (
+                    Admins,                                                         Done
+                    fixers that approved,                                           Done
+                    fixers that not approved,                                       Done
+                    clients,                                                        Done
+                    orders,                                                         Done
+                    System_Money_Transactions                                       
+                    )
+                # Edit His Info                                                     Done
+                # Edit His password                                                 Done
+                # Can Create New Admin                                              Done
+                # Can approve fixer                                                 
+                # search for fixers and clients
+                # verified email 
+                # Can Ban (Admins, Fixer, Client) Note : An admin cannot ban another admin who is older than them   
