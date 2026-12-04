@@ -255,4 +255,27 @@ class AdminController extends Controller
             'user' => $data->fresh()
         ]);
     }
+
+    public function approvedFixer(Request $request)
+    {
+        $request->validate([
+            'fixer_id' => ['required', "exists:fixers,id"]
+        ]);
+
+        $fixer = Fixer::findOrFail($request->fixer_id);
+
+        if ($fixer->approved) {
+            return response()->json([
+                'message' => 'This fixer is already approved.'
+            ], 400);
+        }
+
+        $fixer->approved = true;
+        $fixer->save();
+
+        return response()->json([
+            'message' => 'Fixer has been approved successfully',
+            'fixer' => $fixer->fresh()
+        ]);
+    }
 }

@@ -580,7 +580,7 @@ window.insertDataOffcanvas = function (id, type) {
 }
 
 function insertClient(client) {
-    let contentBan = client.is_banned ? `<button class="button-outline danger btn w-50" onclick="fire('${client.id}', 'client' , 'Unban')">Unban</button>` : `<button class="button-outline danger btn w-50" onclick="fire('${client.id}', 'client' , 'Ban')">Ban</button>`;
+    let contentBan = client.is_banned ? `<button class="button-outline danger btn w-50" onclick="fireBan('${client.id}', 'client' , 'Unban')">Unban</button>` : `<button class="button-outline danger btn w-50" onclick="fireBan('${client.id}', 'client' , 'Ban')">Ban</button>`;
 
     $('#detailPanelClient').html(`
         <div class="offcanvas-header">
@@ -639,8 +639,8 @@ function insertClient(client) {
 }
 
 function insertFixer(fixer) {
-    let additionalBtn = fixer.approved ? '' : `<button class="btn btn-approve btn me-2 w-50">Approve fixer</button>`;
-    let contentBan = fixer.is_banned ? `<button class="danger btn w-50" onclick="fire('${fixer.id}', 'fixer' , 'Unban')">Unban</button>` : `<button class="danger btn w-50" onclick="fire('${fixer.id}', 'fixer' , 'Ban')">Ban</button>`;
+    let additionalBtn = fixer.approved ? '' : `<button class="btn btn-approve btn me-2 w-50" onclick="fireApprove('${fixer.id}', 'fixer' , 'Approve')" >Approve fixer</button>`;
+    let contentBan = fixer.is_banned ? `<button class="danger btn w-50" onclick="fireBan('${fixer.id}', 'fixer' , 'Unban')">Unban</button>` : `<button class="danger btn w-50" onclick="fireBan('${fixer.id}', 'fixer' , 'Ban')">Ban</button>`;
 
     $('#detailPanelFixer').html(`
         <div class="offcanvas-header">
@@ -741,7 +741,7 @@ function insertAdmin(admin) {
         juniorContent = 'Senior to you'
     } else {
         juniorContent = 'Junior to you';
-        contentBan = admin.is_banned ? `<button class="button-outline danger btn w-100" onclick="fire('${admin.id}', 'admin' , 'Unban')">Unban</button>` : `<button class="button-outline danger btn w-100" onclick="fire('${admin.id}', 'admin' , 'Ban')">Ban</button>`;
+        contentBan = admin.is_banned ? `<button class="button-outline danger btn w-100" onclick="fireBan('${admin.id}', 'admin' , 'Unban')">Unban</button>` : `<button class="button-outline danger btn w-100" onclick="fireBan('${admin.id}', 'admin' , 'Ban')">Ban</button>`;
     }
 
     $('#detailPanelAdmin').html(`
@@ -965,12 +965,11 @@ function toggleBanUser(typeUser, userId) {
     });
 }
 
-window.fire = function (userId, typeUser, status) {
+window.fireBan = function (userId, typeUser, status) {
     confirmMessage(status, function () {
         toggleBanUser(typeUser, userId);
     });
 }
-
 
 function confirmMessage(hent, callBackFun) {
     Swal.fire({
@@ -997,4 +996,47 @@ function offcanvasModel(status) {
     }
 
     offcanvas?.show()
+}
+
+function approvedFixer(typeUser, fixerId) {
+    let data = {
+        fixer_id: fixerId,
+        type: typeUser
+    }
+
+    showMessage('success', "please wait don't close the page until the process is completed");
+    $(`table tbody[data-type=${typeUser}s] tr[data-id=${fixerId}]`).addClass('hide')
+
+    $.ajax({
+        url: '/admin/approvedFixer',
+        type: "post",
+        data: data,
+        success: (response) => {
+            let data = response.fixer,
+                objUser = dataModel[typeUser].find((item) => item.id == fixerId);
+            console.log(response);
+
+            $(`table tbody[data-type=${typeUser}s] tr[data-id=${fixerId}] span[data-status-approve]`)
+                .removeClass('priced finished')
+                .addClass(!data.approved ? 'priced' : 'finished')
+                .html(`<i class="fa-solid ${!data.approved ? 'fa-hourglass-half' : 'fa-person-circle-check'}"></i> ${!data.approved ? 'Pending' : 'Approved'}`)
+
+            offcanvasModel(true);
+            showMessage('success', response.message);
+
+            $(`table tbody[data-type=${typeUser}s] tr[data-id=${fixerId}]`).removeClass('hide')
+            objUser.approved = data.approved;
+        },
+
+        error: (response) => {
+            showMessage('error', response.responseJSON.message);
+            $(`table tbody[data-type=${typeUser}s] tr[data-id=${fixerId}]`).removeClass('hide')
+        },
+    });
+}
+
+window.fireApprove = function (fixerId, typeUser, status) {
+    confirmMessage(status, function () {
+        approvedFixer(typeUser, fixerId);
+    });
 }
